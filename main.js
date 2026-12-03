@@ -1,6 +1,6 @@
 /* ===== EDIT ME ===== */
 // Replace YOUR_FORM_ID with your real Formspree form ID (formspree.io)
-const FEEDBACK_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FEEDBACK_ENDPOINT = "https://formspree.io/f/mbgonvny";
 const EMAIL = "anwarhabiba086@gmail.com";
 
 // Add approved feedback manually: {name:"", rating:5, message:"", date:"2026-12-01"}
@@ -112,6 +112,8 @@ const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".rv,.sec .big,.sec .sub").forEach(el=>{el.classList.add("rv");rv.observe(el)});
 
 /* ===== Feedback ===== */
+// Stars: empty until chosen, filled up to the selected one (overrides old star colors)
+document.head.append(h("style",{textContent:"#stars button{color:transparent;-webkit-text-stroke:1.5px #632B3A;background:none;border:0;font-size:2.2rem;line-height:1;padding:4px 6px;cursor:pointer}#stars button.on{color:#632B3A}"}));
 let rating=0;const stars=$("#stars");
 for(let i=1;i<=5;i++){const b=h("button",{type:"button",textContent:"★"});b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.setAttribute("aria-label",i+" star"+(i>1?"s":""));
   b.onclick=()=>{rating=i;paint()};b.onmouseenter=()=>paint(i);b.onmouseleave=()=>paint();stars.append(b)}
@@ -127,7 +129,13 @@ f.addEventListener("submit",async e=>{
     err(stars,rating?"":"Please choose a rating."),
     err(f.message,f.message.value.trim()?"":"Please write a short message.")].every(Boolean);
   if(!ok||f._gotcha.value)return;
-  if(FEEDBACK_ENDPOINT.includes("YOUR_FORM_ID")){st.textContent="The feedback form is not connected yet. Please email me directly instead.";return}
+  // Form not connected yet: open the visitor's email app with the feedback filled in
+  if(FEEDBACK_ENDPOINT.includes("YOUR_FORM_ID")){
+    const body=`Rating: ${rating}/5\nName: ${f.name.value.trim()}${f.email.value?"\nEmail: "+f.email.value:""}\n\n${f.message.value.trim()}`;
+    location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio feedback — "+rating+"/5")}&body=${encodeURIComponent(body)}`;
+    st.textContent="Your email app should open with the feedback ready to send.";
+    return;
+  }
   const btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Sending…";
   try{
     const r=await fetch(FEEDBACK_ENDPOINT,{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify({name:f.name.value.trim(),email:f.email.value,rating,message:f.message.value.trim()})});
