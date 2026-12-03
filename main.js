@@ -27,7 +27,7 @@ const PROJECTS = [
    desc:"A digital platform that simplifies personal event planning by bringing venue booking, decoration customization, and event organization into one experience.",
    contrib:["User Flow","Wireframing","Information Architecture","User Journey","User Personas"],
    note:"This was a team project. The contributions listed above are my own; other deliverables were completed by the rest of the team.",
-   features:["Venue Booking","Decoration Customization","AI-Assisted Design","Cashback Wallet","Optional Event Staff"], future:["3D Preview (planned future feature, not yet implemented)"], links:[]}
+   features:["Venue Booking","Decoration Customization","AI-Assisted Design","Cashback Wallet","Optional Event Staff"], future:["3D Preview (planned future feature, not yet implemented)"], links:[["Behance","https://www.behance.net/gallery/259184439/PLAN-IT-Event-Planning-App-UIUX-Case-Study"]]}
 ];
 
 const NAV = ["Home","About","Experience","Education","Skills","Projects","Services","Pricing","Design Process:process","Feedback","Contact"];
