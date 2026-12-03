@@ -22,7 +22,7 @@ const PROJECTS = [
    contrib:["Independent UX Research","User Personas","User Journey","User Flows","Wireframing","UI Design","Design System","Interactive Prototyping"],
    features:["AI Gift Assistant","Personalized Gift Recommendations","Wishlist","Occasions & Reminders","Gift Wrapping","Personalized Gift Cards","Same-Day Delivery","Order Tracking","Rewards & Cashback","Daily Surprise Wheel"],
    links:[["Behance","https://www.behance.net/gallery/258599289/Tahaduo-AI-Powered-Gifting-Rewards-App"],["Figma Prototype","https://www.figma.com/design/C0LHGWatYGd7yu9IXEhz58/Tahaduo-Project--Copy-?node-id=8-2&t=Fl2sYUvEQb1QcwOr-1"]]},
-  {id:"planit", title:"Planit", full:"Planit — All-in-One Event Planning & Booking App", cat:"Mobile App · UX", type:"Team Project (5–6 members)", role:"UX Designer",
+  {id:"planit", direct:"https://www.behance.net/gallery/259184439/PLAN-IT-Event-Planning-App-UIUX-Case-Study", title:"Planit", full:"Planit — All-in-One Event Planning & Booking App", cat:"Mobile App · UX", type:"Team Project (5–6 members)", role:"UX Designer",
    cover:"assets/plant.png", gallery:[],
    desc:"A digital platform that simplifies personal event planning by bringing venue booking, decoration customization, and event organization into one experience.",
    contrib:["User Flow","Wireframing","Information Architecture","User Journey","User Personas"],
@@ -62,7 +62,7 @@ $("#addons").append(...ADDONS.map(a=>h("span",{textContent:a})));
 PROJECTS.forEach((p,i)=>{
   const cover=h("div",{className:"cover"},h("span",{textContent:"Add cover image to "+p.cover}));
   const img=h("img",{src:p.cover,alt:p.title+" project preview"});img.onerror=()=>img.remove();cover.append(img);
-  const btn=h("button",{className:"btn",textContent:"View Case Study"});btn.onclick=()=>openCase(i);
+  const btn=h("button",{className:"btn",textContent:"View Case Study"});btn.onclick=()=>p.direct?window.open(p.direct,"_blank","noopener"):openCase(i);
   $("#projectList").append(h("article",{className:"proj rv "+(i%2?"b":"a")},cover,
     h("div",{className:"info"},h("div",{className:"num",textContent:"0"+(i+1)}),h("h3",{textContent:p.title}),h("p",{className:"meta",textContent:`${p.cat} · ${p.type} · Role: ${p.role}`}),h("p",{textContent:p.desc}),h("p",{},btn))));
 });
