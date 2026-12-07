@@ -30,7 +30,7 @@ const PROJECTS = [
    features:["Venue Booking","Decoration Customization","AI-Assisted Design","Cashback Wallet","Optional Event Staff"], future:["3D Preview (planned future feature, not yet implemented)"], links:[["Behance","https://www.behance.net/gallery/259184439/PLAN-IT-Event-Planning-App-UIUX-Case-Study"]]}
 ];
 
-const NAV = ["Home","About","Experience","Education","Skills","Projects","Services","Pricing","Design Process:process","Feedback","Contact"];
+const NAV = ["Home","About","Experience","Education","Skills","Projects","Database","Services","Pricing","Design Process:process","Feedback","Contact"];
 const SKILLS = {"UX Design":["User Research","User Personas","User Journey Mapping","Information Architecture","User Flows"],
   "UI Design":["Wireframing","UI Design","Visual Design","Interface Design","Mobile-First Design","Responsive Website Design","Prototyping"],
   "Tools":["Figma","Canva"], "Soft Skills":["Creative Thinking","Problem Solving","Teamwork","Time Management","Presentation & Storytelling","Fast Learning"],
